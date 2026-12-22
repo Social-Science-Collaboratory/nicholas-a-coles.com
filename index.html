@@ -53,7 +53,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 </style>
 <header class="top"><div class="wrap">
   <b>Nicholas A. Coles</b>
-  <nav><a href="#program">Research</a><a href="#people">People</a><a href="#coverage">Coverage</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#program">Research</a><a href="#people">People</a><a href="#coverage">Coverage</a><a href="#funding">Funding</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <div class="hero">
@@ -90,7 +90,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 #program #svg{display:block;width:100%;height:auto;touch-action:manipulation}
 #program .bub{cursor:pointer;transition:opacity .25s}
 #program .bub.dim{opacity:.3}
-#program .lbl{font-weight:700;font-size:19px;text-anchor:middle;pointer-events:none}
+#program .lbl{font-weight:700;font-size:16px;text-anchor:middle;pointer-events:none}
 #program .ln{fill:none;stroke-width:1.3;stroke-opacity:.32;transition:stroke-opacity .2s,opacity .2s}
 #program .ln.x{stroke-dasharray:2 4;stroke-opacity:.5}
 #program .ln.hot{stroke-opacity:.95;stroke-width:2.2}
@@ -172,6 +172,29 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <h2>Selected coverage</h2>
   <div class="cov" id="covList"></div>
 </div></section>
+<style>
+#funding{background:var(--bg);padding:clamp(36px,4vw,52px) 0}
+#funding h2{text-align:center;margin-bottom:22px}
+.fund{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.fund li{height:92px;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border-radius:12px;padding:12px 14px}
+.fund img{max-width:100%;max-height:100%;object-fit:contain}
+.fund li.nsf img{max-height:68px}
+.fund svg{width:38px;height:38px;flex:none;fill:none;stroke:#1F2A44;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fund svg .fo{fill:var(--org);stroke:none}
+.fund b{font-size:15px;line-height:1.25;color:#1F2A44}
+@media(max-width:900px){.fund{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.fund{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="funding"><div class="wrap">
+  <h2>Funding and support</h2>
+  <ul class="fund">
+    <li class="nsf"><img src="assets/web/funders/nsf.png" alt="National Science Foundation" loading="lazy"></li>
+    <li><img src="assets/web/funders/templeton.png" alt="John Templeton Foundation" loading="lazy"></li>
+    <li><img src="assets/web/funders/einstein.png" alt="Einstein Foundation Berlin" loading="lazy"></li>
+    <li><img src="assets/web/funders/wpe.png" alt="Well-being for Planet Earth Foundation" loading="lazy"></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 30h7l9 3h8a3 3 0 0 1 0 6H19"/><path d="M29 36l10-5a3 3 0 0 1 3 5l-14 7H14l-9-3"/><path class="fo" d="M28 24l-6.5-6a4 4 0 0 1 6.5-4.8 4 4 0 0 1 6.5 4.8z"/></svg><b>Private donations</b></li>
+  </ul>
+</div></section>
 
 
 <style>
@@ -189,9 +212,12 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COV=[
+ ['AP News','2026','Cracking a smile regularly may be good not just for your mood but for your health','https://apnews.com/article/smiling-health-benefits-3db9590cadb4fd062c0977a7e0fabbb0',`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle class="f" cx="18" cy="20" r="2.2"/><circle class="f" cx="30" cy="20" r="2.2"/><path class="o" d="M15 28q9 9 18 0"/></svg>`],
+ ['Greater Good (UC Berkeley)','2026','The top 10 insights from the “science of a meaningful life” in 2026','https://greatergood.berkeley.edu/article/item/the_top_10_insights_from_the_science_of_a_meaningful_life_in_2026',`<svg viewBox="0 0 48 48"><path d="M24 42V22"/><path class="o" d="M24 26c-9 0-13-6-13-13 8 0 13 5 13 13z"/><path d="M24 22c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M14 42h20"/></svg>`],
  ['The Washington Post','2024','7 things to add or subtract for happiness, according to science','https://www.washingtonpost.com/wellness/2024/12/18/happiness-strategies-gratitude-social-connections/',`<svg viewBox="0 0 48 48"><circle cx="15" cy="24" r="10"/><path d="M15 19v10M10 24h10"/><circle class="o" cx="34" cy="24" r="10"/><path class="o" d="M29 24h10"/></svg>`],
  ['The Guardian','2023','Do life hacks work? The truth is, we’ll never know.','https://www.theguardian.com/science/2023/jun/24/do-life-hacks-work-the-truth-is-well-never-know',`<svg viewBox="0 0 48 48"><path d="M24 6a12 12 0 0 0-7 21.7V32h14v-4.3A12 12 0 0 0 24 6z"/><path d="M18 37h12M20 42h8"/><path class="o" d="M24 14v6m0 4v.5"/></svg>`],
  ['Nature','2023','Hyperauthorship: the publishing challenges for ‘big team’ science','https://www.nature.com/articles/d41586-023-00575-3',`<svg viewBox="0 0 48 48"><rect x="9" y="5" width="30" height="38" rx="3"/><path d="M15 13h7M25 13h8M15 20h5M23 20h10M15 27h9M27 27h6M15 34h6M24 34h9"/><path class="o" stroke-width="4" d="M23 20h10"/></svg>`],
+ ['Stanford Psychology Podcast','2022','Asking big questions with big-team science','https://stanfordpsypod.buzzsprout.com/1801436/episodes/10728169-47-nicholas-coles-asking-big-question-with-big-team-science',`<svg viewBox="0 0 48 48"><rect x="18" y="6" width="12" height="22" rx="6"/><path d="M12 22a12 12 0 0 0 24 0M24 34v8M17 42h14"/><path class="o" d="M18 14h4M18 20h4"/></svg>`],
  ['Science Magazine','2021','Can Botox ease depression by eliminating frowns? Researchers have doubts','https://www.science.org/content/article/can-botox-ease-depression-eliminating-frowns-researchers-have-doubts',`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle class="f" cx="18" cy="22" r="2.2"/><circle class="f" cx="30" cy="22" r="2.2"/><path d="M17 33q7-5 14 0"/><path class="o" d="M15 14l6 3M33 14l-6 3"/></svg>`],
  ['NPR','2019','The science of smiles, real and fake','https://www.npr.org/sections/health-shots/2019/07/01/735822187/the-science-of-smiles-real-and-fake',`<svg viewBox="0 0 48 48"><circle cx="15" cy="24" r="11"/><path d="M10 27q5 5 10 0"/><circle class="f" cx="11.5" cy="21" r="1.6"/><circle class="f" cx="18.5" cy="21" r="1.6"/><circle class="o" cx="34" cy="24" r="11"/><path class="o" d="M29 27q5 5 10 0"/><path class="o" d="M30 20h3M35 20h3"/></svg>`],
  ['FiveThirtyEight','2019','Can smiling really make you happier?','https://fivethirtyeight.com/features/can-smiling-really-make-you-happier/',`<svg viewBox="0 0 48 48"><path d="M6 42h36"/><rect class="f" x="10" y="30" width="7" height="12" rx="1.5"/><rect class="f" x="21" y="24" width="7" height="18" rx="1.5"/><rect class="fo" x="32" y="16" width="7" height="26" rx="1.5"/><path class="o" d="M26 8q5 5 10 0"/></svg>`]
@@ -275,21 +301,26 @@ const nb=P.map(()=>new Set());links.forEach(([a,b])=>{nb[a].add(b);nb[b].add(a)}
 
 const svg=document.getElementById('svg'),card=document.getElementById('card'),stage=document.getElementById('stage');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let focus=-1,pinned=-1,W=1000,H=700,C=[],R=[],M=[0,0];
+let focus=-1,pinned=-1,W=1000,H=700,B=[],M=[0,0];
 
 function layout(){
-  const narrow=W<640;
-  const cnt=T.map((_,k)=>P.filter(p=>p.th===k).length),mx=Math.max(...cnt);
-  const base=narrow?Math.min(W*.42,135):Math.min(W/6.3,125);
-  R=cnt.map(()=>base);
-  if(narrow){let y=0;C=[];[0,2,1,3].forEach(k=>{y+=(k===3?24:56)+R[k];C[k]=[W/2,y];y+=R[k]+10});H=y+40}
-  else{const dh=2.1*base,dv=1.08*base,cx=W/2,cy=44+base+dv;C=[[cx-dh,cy],[cx+dh,cy],[cx,cy-dv],[cx,cy+dv]];H=cy+dv+base+50}
-  M=[W/2,narrow?H/2:C[0][1]];
-  P.forEach(p=>{const k=p.th,ix=P.filter(q=>q.th===k).indexOf(p),n=cnt[k],r=(R[k]-20)*Math.sqrt((ix+.5)/n),a=ix*2.39996;p.x=C[k][0]+r*Math.cos(a);p.y=C[k][1]+r*Math.sin(a)});
-  for(let it=0;it<180;it++){
-    links.forEach(([a,b])=>{const A=P[a],B=P[b];if(A.th!==B.th)return;const dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,f=(d-R[A.th]*.6)*.0015;A.x+=dx/d*f;A.y+=dy/d*f;B.x-=dx/d*f;B.y-=dy/d*f});
-    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const A=P[i],B=P[j];if(A.th!==B.th)continue;const dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,m=.97*(R[A.th]-18)*Math.sqrt(3.4/cnt[A.th]);if(d<m){const f=(m-d)/2;A.x-=dx/d*f;A.y-=dy/d*f;B.x+=dx/d*f;B.y+=dy/d*f}}
-    P.forEach(p=>{const c=C[p.th],dx=p.x-c[0],dy=p.y-c[1],d=Math.hypot(dx,dy),lim=R[p.th]-17;if(d>lim){p.x=c[0]+dx/d*lim;p.y=c[1]+dy/d*lim}});
+  // Rectangles in three columns: Building | Studying over Social sciences | Supporting
+  const narrow=W<640,g=12,lab=narrow?30:46,pad=24,sp=narrow?34:36;
+  const cnt=T.map((_,k)=>P.filter(p=>p.th===k).length);
+  const need=(n,iw)=>Math.max(narrow?100:110,n*sp*sp*1.7/iw);
+  B=[];
+  if(narrow){let y=0;[0,2,1,3].forEach(k=>{const h=need(cnt[k],W-2*pad)+lab+2*pad;B[k]={x:0,y,w:W,h};y+=h+g});H=y}
+  else{const w=(W-2*g)/3,ht=need(cnt[2],w-2*pad)+lab+2*pad,hb=need(cnt[3],w-2*pad)*1.2+lab+2*pad,tot=ht+hb+g;
+    B[0]={x:0,y:0,w,h:tot};B[2]={x:w+g,y:0,w,h:ht};B[3]={x:w+g,y:ht+g,w,h:hb};B[1]={x:2*(w+g),y:0,w,h:tot};H=tot+2}
+  B.forEach((b,k)=>{b.x0=b.x+pad;b.x1=b.x+b.w-pad;b.y0=b.y+pad+(k===3?0:lab);b.y1=b.y+b.h-pad-(k===3?lab:0)});
+  M=[W/2,H/2];
+  P.forEach(p=>{const b=B[p.th],n=cnt[p.th],ix=P.filter(q=>q.th===p.th).indexOf(p),iw=b.x1-b.x0,ih=b.y1-b.y0,
+    cols=Math.max(1,Math.round(Math.sqrt(n*iw/ih))),rows=Math.ceil(n/cols),c=ix%cols,r=Math.floor(ix/cols);
+    p.x=b.x0+iw*(c+.5+(r%2?.25:-.25)/cols*0)/cols+(r%2?iw/cols/4:-iw/cols/4);p.y=b.y0+ih*(r+.5)/rows});
+  for(let it=0;it<200;it++){
+    links.forEach(([a,c])=>{const A=P[a],C2=P[c];if(A.th!==C2.th)return;const b=B[A.th],dx=C2.x-A.x,dy=C2.y-A.y,d=Math.hypot(dx,dy)||1,f=(d-Math.min(b.x1-b.x0,b.y1-b.y0)*.5)*.0015;A.x+=dx/d*f;A.y+=dy/d*f;C2.x-=dx/d*f;C2.y-=dy/d*f});
+    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const A=P[i],Q=P[j];if(A.th!==Q.th)continue;const b=B[A.th],m=.95*Math.sqrt((b.x1-b.x0)*(b.y1-b.y0)/cnt[A.th]),dx=Q.x-A.x,dy=Q.y-A.y,d=Math.hypot(dx,dy)||1;if(d<m){const f=(m-d)/2;A.x-=dx/d*f;A.y-=dy/d*f;Q.x+=dx/d*f;Q.y+=dy/d*f}}
+    P.forEach(p=>{const b=B[p.th];p.x=Math.min(b.x1,Math.max(b.x0,p.x));p.y=Math.min(b.y1,Math.max(b.y0,p.y))});
   }
 }
 // Curved path: within a bubble, a gentle bow; between bubbles, an arc pulled toward the map's centre
@@ -305,9 +336,10 @@ function draw(){
   W=Math.max(320,stage.clientWidth);layout();
   const narrow=W<640,r=narrow?9:10;
   let s='';
-  s+=T.map((t,k)=>`<g class="bub" data-k="${k}"><circle cx="${C[k][0]}" cy="${C[k][1]}" r="${R[k]}" fill="${col(k)}" fill-opacity=".09"/></g>`).join('');
+  s+=B.map((b,k)=>`<g class="bub" data-k="${k}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="14" fill="${col(k)}" fill-opacity=".09"/></g>`).join('');
   s+=links.map(([a,b])=>{const A=P[a],B=P[b];return `<path class="ln" data-a="${a}" data-b="${b}" stroke="${col(A.th)}" d="${curve(A.x,A.y,B.x,B.y,A.th===B.th,a+b)}"/>`}).join('');
-  s+=T.map((t,k)=>{const above=k!==3,y=above?C[k][1]-R[k]-16:C[k][1]+R[k]+30;return `<text class="lbl" x="${C[k][0]}" y="${y}" fill="${col(k)}">${esc(t)}</text>`}).join('');
+  s+=T.map((t,k)=>{const b=B[k],two=b.w<300,i=t.indexOf(' '),L=two?[t.slice(0,i),t.slice(i+1)]:[t],y=k===3?b.y+b.h-14-(L.length-1)*18:b.y+26;
+    return `<text class="lbl" x="${b.x+b.w/2}" y="${y}" fill="${col(k)}">${L.map((l,j)=>`<tspan x="${b.x+b.w/2}" dy="${j?18:0}">${esc(l)}</tspan>`).join('')}</text>`}).join('');
   s+=P.map(p=>{const rr=p.fav?r+3:r,star=p.fav?`<path class="star" transform="translate(${p.x} ${p.y}) scale(${rr/9})" d="M0-5.2l1.5 3.1 3.4.5-2.5 2.4.6 3.4L0 2.6l-3 1.6.6-3.4-2.5-2.4 3.4-.5z"${p.wp?` style="fill:${col(p.th)}"`:''}/>`:'';
     return `<g class="dot" tabindex="0" role="button" aria-label="${esc(p.title)}${p.fav?' (favorite)':''}" data-i="${p.i}">${p.fav?`<circle class="halo" cx="${p.x}" cy="${p.y}" r="${rr+5}" stroke="${col(p.th)}"/>`:''}<circle cx="${p.x}" cy="${p.y}" r="${rr}" fill="${p.wp?'var(--bg)':col(p.th)}" stroke="${p.wp?col(p.th):'var(--bg)'}" stroke-width="${p.wp?2.4:1.5}"/>${star}</g>`}).join('');
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;apply();
