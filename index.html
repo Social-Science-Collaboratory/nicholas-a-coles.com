@@ -77,26 +77,55 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 
 
 <style>
+:root{--t0:light-dark(#C55A11,#f08a46);--t1:light-dark(#3F568B,#8fa6dc);--t2:light-dark(#8a3f72,#d98bbf);--t3:light-dark(#2f7f86,#6cc3c9)}
 #program{background:var(--panel);padding:clamp(44px,6vw,72px) 0}
-#program h2{text-align:center;margin-bottom:24px}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(3,auto);gap:12px 18px}
-.col{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:12px}
-.col header{display:flex;align-items:center;justify-content:center}
-.col h3{font-size:28px}
-.card{display:flex;flex-direction:column;background:var(--bg);border-radius:12px;padding:0 18px 16px;overflow:hidden;text-decoration:none;border:1px solid var(--rule);transition:transform .15s,border-color .15s}
-.card:hover,.card:focus-visible{transform:translateY(-2px);border-color:var(--org)}
-.card b{font-size:18px;color:var(--ink);line-height:1.25}
-.viz{margin:0 -18px 14px;height:104px;background:var(--panel);border-bottom:1px solid var(--rule);display:grid;place-items:center;color:var(--ink)}
-.viz svg{width:100%;max-width:260px;height:88px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.viz .o{stroke:var(--org)}.viz .f{fill:currentColor;stroke:none}.viz .fo{fill:var(--org);stroke:none}.viz .t{stroke-width:2.5}
-.card .n{font-size:15px;line-height:1.45;margin:6px 0 8px}
-.card .cite{margin-top:auto;font-size:13.5px;line-height:1.4;color:var(--mute)}
-.card .cite i{color:var(--blue)}
-@media(max-width:900px){.cols{grid-template-columns:1fr;grid-template-rows:none}.col{grid-row:auto;grid-template-rows:none}.col header{justify-content:flex-start;margin-top:12px}}
+#program h2{text-align:center;margin-bottom:8px}
+#program .bar{display:flex;flex-wrap:wrap;justify-content:center;padding:4px 0 12px}
+#program button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+#program button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#program button:focus-visible,#program .dot:focus-visible,#program .rmc a:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+#program .key{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+#program .key svg{width:22px;height:22px;vertical-align:-6px;margin-inline-end:4px}
+#program .stage{position:relative}
+#program #svg{display:block;width:100%;height:auto;touch-action:manipulation}
+#program .bub{cursor:pointer;transition:opacity .25s}
+#program .bub.dim{opacity:.3}
+#program .lbl{font-weight:700;font-size:19px;text-anchor:middle;pointer-events:none}
+#program .ln{fill:none;stroke-width:1.3;stroke-opacity:.32;transition:stroke-opacity .2s,opacity .2s}
+#program .ln.x{stroke-dasharray:2 4;stroke-opacity:.5}
+#program .ln.hot{stroke-opacity:.95;stroke-width:2.2}
+#program .dot{cursor:pointer;transition:opacity .2s;outline:none}
+#program .dot:focus-visible{outline:3px solid var(--org)}
+#program .off{opacity:.1}
+#program .halo{fill:none;stroke-width:2;pointer-events:none}
+#program .star{pointer-events:none;fill:#fff}
+#program .rmc{position:absolute;width:min(360px,92%);background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:16px 18px 14px;box-shadow:0 10px 34px rgba(16,21,31,.2);font-size:15px;line-height:1.45;pointer-events:none;opacity:0;transition:opacity .12s}
+#program .rmc.on{opacity:1}
+#program .rmc.pin{pointer-events:auto}
+#program .rmc b{display:block;font-size:16px;margin:0 0 4px;padding-inline-end:22px}
+#program .rmc .m{color:var(--mute);font-size:14px}
+#program .rmc .t{display:block;font-size:13px;font-weight:700;margin-top:8px}
+#program .rmc .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#program .rmc .lk a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--panel);border:1px solid var(--rule);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}
+#program .rmc .lk a:hover{border-color:var(--ink)}
+#program .rmc .hint{font-size:13px;color:var(--mute);margin-top:8px}
+#program .rmc .x{position:absolute;top:6px;right:6px;min-height:32px;width:32px;padding:0;border:0;background:none;font-size:20px;line-height:1;display:none}
+#program .rmc.pin .x{display:block}
+#program .rmc.pin .hint{display:none}
+#program .note{font-size:13px;color:var(--mute);padding:6px 0 28px;max-width:80ch}
+@media(prefers-reduced-motion:reduce){#program .dot,#program .rmc,#program .ln,#program .bub{transition:none}}
 </style>
 <section id="program"><div class="wrap">
   <h2>Building, supporting, and studying big team science</h2>
-  <div class="cols" id="cols"></div>
+<div class="stage" id="stage"><svg id="svg" role="img" aria-label="Map of papers grouped by theme"></svg>
+<div class="rmc" id="card" role="dialog" aria-live="polite"></div></div>
+<div class="bar">
+<span class="key">
+<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="var(--mute)"/><circle cx="11" cy="11" r="9.5" fill="none" stroke="var(--mute)" stroke-width="1.6"/><path class="star" d="M11 7.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z"/></svg>Favorite</span>
+<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="var(--mute)"/></svg>Published</span>
+<span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="5.5" fill="none" stroke="var(--mute)" stroke-width="2"/></svg>Working paper</span>
+</span>
+</div>
 </div></section>
 
 
@@ -168,32 +197,6 @@ const COV=[
  ['FiveThirtyEight','2019','Can smiling really make you happier?','https://fivethirtyeight.com/features/can-smiling-really-make-you-happier/',`<svg viewBox="0 0 48 48"><path d="M6 42h36"/><rect class="f" x="10" y="30" width="7" height="12" rx="1.5"/><rect class="f" x="21" y="24" width="7" height="18" rx="1.5"/><rect class="fo" x="32" y="16" width="7" height="26" rx="1.5"/><path class="o" d="M26 8q5 5 10 0"/></svg>`]
 ];
 document.getElementById('covList').innerHTML=COV.map(c=>`<a href="${esc(c[3])}"><span class="ic" aria-hidden="true">${c[4]}</span><span><span class="src">${esc(c[0])} · ${esc(c[1])}</span><span class="hl">${esc(c[2])}</span></span></a>`).join('');
-const VIZ={
-smiles:`<svg viewBox="0 0 240 88"><circle cx="62" cy="46" r="20"/><circle class="f" cx="55" cy="41" r="2.6"/><circle class="f" cx="69" cy="41" r="2.6"/><path d="M54 54h16"/><circle class="o" cx="120" cy="44" r="28"/><circle class="fo" cx="110" cy="37" r="3.4"/><circle class="fo" cx="130" cy="37" r="3.4"/><path class="o" d="M106 50q14 14 28 0"/><circle cx="178" cy="46" r="20"/><circle class="f" cx="171" cy="41" r="2.6"/><circle class="f" cx="185" cy="41" r="2.6"/><path d="M170 54h16"/></svg>`,
-gratitude:`<svg viewBox="0 0 240 88"><circle cx="120" cy="44" r="36"/><ellipse class="t" cx="120" cy="44" rx="15" ry="36"/><path class="t" d="M84 44h72M90 26h60M90 62h60"/><circle class="fo" cx="102" cy="30" r="4"/><circle class="fo" cx="134" cy="24" r="4"/><circle class="fo" cx="142" cy="50" r="4"/><circle class="fo" cx="110" cy="58" r="4"/><circle class="fo" cx="124" cy="40" r="4"/><path class="o" d="M186 30c-6-8-18-2-12 8l12 12 12-12c6-10-6-16-12-8z"/></svg>`,
-epic:`<svg viewBox="0 0 240 88"><path d="M14 50h22l8-22 10 40 9-30 7 12h22"/><path class="o" d="M104 46h22m-8-7 8 7-8 7"/><path class="t o" d="M150 22l36 12M150 22l36 34M150 46l36-12M150 46l36 22M150 70l36-14M150 70l36-36M186 34l34 12M186 56l34-10M186 22l34 24M186 68l34-22"/><circle class="fo" cx="150" cy="22" r="5"/><circle class="fo" cx="150" cy="46" r="5"/><circle class="fo" cx="150" cy="70" r="5"/><circle class="f" cx="186" cy="22" r="5"/><circle class="f" cx="186" cy="34" r="5"/><circle class="f" cx="186" cy="56" r="5"/><circle class="f" cx="186" cy="68" r="5"/><circle class="fo" cx="220" cy="46" r="6"/></svg>`,
-psa:`<svg viewBox="0 0 240 88"><path class="t" d="M120 44 70 20M120 44 64 54M120 44 96 78M120 44 150 80M120 44 178 60M120 44 176 22M120 44 132 10M120 44 92 8M70 20 92 8M64 54 96 78M150 80 178 60M176 22 132 10"/><circle class="f" cx="70" cy="20" r="6"/><circle class="f" cx="64" cy="54" r="6"/><circle class="f" cx="96" cy="78" r="6"/><circle class="f" cx="150" cy="80" r="6"/><circle class="f" cx="178" cy="60" r="6"/><circle class="f" cx="176" cy="22" r="6"/><circle class="f" cx="132" cy="10" r="6"/><circle class="f" cx="92" cy="8" r="6"/><circle class="fo" cx="120" cy="44" r="11"/></svg>`,
-vera:`<svg viewBox="0 0 240 88"><path d="M52 40c-10 0-14 4-14 6M188 40c10 0 14 4 14 6"/><rect x="64" y="22" width="112" height="46" rx="16"/><circle class="o" cx="96" cy="45" r="11"/><circle class="o" cx="144" cy="45" r="11"/><path d="M114 68q6-8 12 0"/><path class="o t" d="M28 18l6 6M212 18l-6 6M28 74l6-6M212 74l-6-6"/></svg>`,
-guide:`<svg viewBox="0 0 240 88"><path d="M120 22c-16-10-40-10-56-4v58c16-6 40-6 56 4 16-10 40-10 56-4V18c-16-6-40-6-56 4zM120 22v58"/><path class="t" d="M76 34h32M76 46h32M76 58h24M132 34h32M132 46h32M132 58h20"/><path class="o" d="M156 12v26l6-6 6 6V12" stroke-width="3.5"/></svg>`,
-rise:`<svg viewBox="0 0 240 88"><path d="M40 80h160"/><rect class="f" x="58" y="58" width="22" height="22" rx="3"/><rect class="f" x="92" y="46" width="22" height="34" rx="3"/><rect class="f" x="126" y="32" width="22" height="48" rx="3"/><rect class="fo" x="160" y="14" width="22" height="66" rx="3"/><path class="o" d="M52 50 186 8m-14 0h14v12"/></svg>`,
-author:`<svg viewBox="0 0 240 88"><rect x="66" y="8" width="108" height="74" rx="6"/><path class="t" d="M80 22h28M116 22h22M146 22h16M80 34h18M106 34h30M144 34h18M80 46h26M114 46h16M138 46h24M80 58h20M108 58h24M140 58h22M80 70h30M118 70h20"/><path class="o" stroke-width="6" d="M114 46h16"/><path class="o" d="M186 70l24-40 8 5-24 40-10 4z"/></svg>`,
-disagree:`<svg viewBox="0 0 240 88"><path d="M38 16h70a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H70l-14 14v-14H38a10 10 0 0 1-10-10V26a10 10 0 0 1 10-10z"/><path class="o" d="M132 26h70a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-18v14l-14-14h-38a10 10 0 0 1-10-10V36a10 10 0 0 1 10-10z"/><path class="t" d="M46 32h50M46 44h36"/><path class="t o" d="M144 42h50M144 54h36"/></svg>`
-};
-const cols=[
- ['Building','build',[
-  ['Many Smiles Collaboration','https://www.nature.com/articles/s41562-022-01458-9','An adversarial collaboration testing whether posing smiles makes people happier.','Coles and 48 co-authors (2022)','Nature Human Behaviour','smiles'],
-  ['Global Gratitude Collaboration','https://doi.org/10.1073/pnas.2537789123','A multinational megastudy of the effects of gratitude practices on subjective well-being.','Coles and 36 co-authors (2026)','PNAS','gratitude'],
-  ['Emotion Physiology and Experience Collaboration','https://doi.org/10.1098/rsos.241778','A machine learning competition to predict emotion from physiology.','Coles and 56 co-authors (2025)','Royal Society Open Science','epic']]],
- ['Supporting','support',[
-  ['Psychological Science Accelerator','https://www.nature.com/articles/d41586-022-00150-2','A research collaboration network of ≈2,500 researchers from 70+ countries.','Coles, Hamlin, Sullivan, Parker, & Altschul (2022)','Nature','psa'],
-  ['Virtual Experience Research Accelerator','https://vera-xr.io','Collaborative infrastructure for VR/XR research.','','','vera'],
-  ['A guide to big team science','https://royalsocietypublishing.org/doi/10.1098/rsos.230235','One of the first guides to running big team science.','Baumgartner, Alessandroni … Coles (2023)','Royal Society Open Science','guide']]],
- ['Studying','study',[
-  ['The rise, impact, and imbalances of big-team psychology','https://doi.org/10.1177/09567976261433459','Informatics-based investigation of more than 3 million papers.','Coles, Takayanagi, Grant, & Basnight-Brown (2026)','Psychological Science','rise'],
-  ['‘Big team’ science challenges us to reconsider authorship','https://doi.org/10.1038/s41562-023-01572-2','How to define, document, and resolve disagreements about authorship in large teams.','Coles, DeBruine, Azevedo, Baumgartner, & Frank (2023)','Nature Human Behaviour','author'],
-  ['Team scientists should normalize disagreement','https://www.science.org/doi/10.1126/science.ado7070','When disagreements persist, teams should transparently document them rather than force consensus.','Coles, Tenney, Chin, Friedrich, O\'Dea, & Holcombe (2024)','Science','disagree']]]
-];
-document.getElementById('cols').innerHTML=cols.map(c=>`<div class="col"><header><h3>${esc(c[0])}</h3></header>${c[2].map(i=>`<a class="card" href="${esc(i[1])}"><span class="viz" aria-hidden="true">${VIZ[i[5]]||""}</span><b>${esc(i[0])}</b><span class="n">${esc(i[2])}</span>${i[3]||i[4]?`<span class="cite">${esc(i[3])}${i[3]&&i[4]?'. ':''}${i[4]?`<i>${esc(i[4])}</i>`:''}</span>`:''}</a>`).join('')}</div>`).join('');
 
 const people=[
  ['nicholas-sq','Nicholas Coles, PhD','Director','Nicholas is the director of the Social Science Collaboratory. Before joining the University of Florida, he received his PhD from the University of Tennessee, completed a postdoctoral fellowship at Harvard University, and served as a research scientist at the Stanford Institute for Human-Centered AI. His contributions have been recognized via several awards, including the Einstein Foundation Award for Promoting Quality in Research, the SAGE Early Career Trajectory award, and the APS Rising Star award. In his free time, he enjoys music, observing insects, and teaching.','assets/Coles-CV.pdf'],
@@ -205,6 +208,142 @@ const people=[
 ];
 const ini=n=>n.split(/\s+/).map(w=>w[0]).filter(c=>/[A-Z]/.test(c)).slice(0,2).join('');
 document.getElementById('pplList').innerHTML=people.map((p,i)=>`<article>${p[0]?`<img src="assets/web/headshot-${esc(p[0])}.jpg" alt="${esc(p[1])}" loading="lazy">`:`<div class="av" aria-hidden="true">${esc(ini(p[1]))}</div>`}<h3>${esc(p[1])}</h3><div class="r">${esc(p[2])}${p[4]?` · <a href="${esc(p[4])}">CV</a>`:''}${p[5]?` · <a href="${esc(p[5])}">Website</a>`:''}</div><p${p[3]==='Bio coming soon.'?' class="soon"':''}>${p[3]}</p></article>`).join('');
+}
+</script>
+<script>
+{
+const T=['Building big team science','Supporting big team science','Studying big team science','Engaging the social sciences'];
+const D='https://doi.org/',O=D+'10.31234/osf.io/';
+// [title, authors, year, venue, theme, working?, second theme, keywords, paper link, preprint link, website, favorite]
+const P=[
+['A multinational megastudy of the effects of gratitude practices on subjective well-being','Coles, Dang … Oishi, & McCullough',2026,'PNAS',0,0,3,'gratitude wellbeing megastudy multinational',D+'10.1073/pnas.2537789123','','',1],
+['A multi-lab test of the facial feedback hypothesis by the Many Smiles Collaboration','Coles, March, Marmolejo-Ramos, & 30 others',2022,'Nature Human Behaviour',0,0,3,'smiles facial feedback emotion multilab adversarial',D+'10.1038/s41562-022-01458-9',O+'cvpuw','',1],
+['Big team science reveals promises and limitations of machine learning efforts to model physiological markers of affective experience','Coles, Perz, Behnke, Eichstaedt, & 51 others',2025,'Royal Society Open Science',0,0,3,'emotion physiology machine learning competition',D+'10.1098/rsos.241778',O+'j9gbx_v2','',1],
+['Using AI to generate affective images: Methodology and initial library','Behnke, Kłoskowski, Krzyżaniak, & 34 others',2026,'AMPPS',0,0,-1,'emotion images AI library','',O+'vxb7p_v1','',0],
+['Measuring the semantic priming effect across many languages','Buchanan, Cuccolo, & 313 others',2025,'Nature Human Behaviour',0,0,-1,'languages multisite accelerator',D+'10.1038/s41562-025-02254-x','','',0],
+['A worldwide test of the predictive validity of ideal partner preference-matching','Eastwick, Sparks, & 61 others',2024,'JPSP',0,0,-1,'worldwide multisite accelerator',D+'10.1037/pspp0000524','','',0],
+['Structural validity evidence for the Oxford Utilitarianism Scale across 15 languages','Oshiro, McAuliffe, & 24 others',2024,'Psychological Test Adaptation and Development',0,0,-1,'languages multisite accelerator measurement',D+'10.1027/2698-1866/a000061',O+'gz58h','',0],
+['The Psychological Science Accelerator\'s COVID-19 rapid-response dataset','Buchanan, Lewis, & 100+ others',2023,'Scientific Data',0,0,-1,'covid accelerator dataset pandemic',D+'10.1038/s41597-022-01811-7',O+'x976j','',0],
+['In COVID-19 health messaging, loss framing increases anxiety with little-to-no concomitant benefits','Dorison, Lerner, & 535 others',2022,'Affective Science',0,0,-1,'covid pandemic accelerator countries emotion',D+'10.1007/s42761-022-00128-3','','',0],
+['A global experiment on motivating social distancing during the COVID-19 pandemic','PSA Self-Determination Theory Collaboration',2022,'PNAS',0,0,-1,'covid pandemic accelerator global',D+'10.1073/pnas.2111091119','','',0],
+['A multi-country test of brief reappraisal interventions on emotions during the COVID-19 pandemic','Wang, Goldenberg, & 500+ others',2021,'Nature Human Behaviour',0,0,-1,'covid pandemic accelerator emotion countries',D+'10.1038/s41562-021-01173-x','','',0],
+['To which world regions does the valence–dominance model of social perception apply?','Jones, DeBruine, Flake, & 139 others',2021,'Nature Human Behaviour',0,0,-1,'world regions faces accelerator multisite',D+'10.1038/s41562-020-01007-2','','',0],
+['A global mega-study of the effectiveness of popular activities for promoting happiness','Staszi, Dunn … Coles',2026,'Under review',0,1,3,'happiness wellbeing megastudy global','','','',0],
+['Beyond the lab: Large-scale remote cybersickness research in virtual reality using the VERA platform','Bruder … Coles … Welch',2026,'Revise and resubmit',0,1,1,'virtual reality VERA platform infrastructure','','','https://vera-xr.io',0],
+['Build up big-team science','Coles, Hamlin, Altschul, Parker, & Sullivan',2022,'Nature',1,0,-1,'big team science infrastructure accelerator funding',D+'10.1038/d41586-022-00150-2','','',1],
+['How to build up big team science: A practical guide for large-scale collaborations','Baumgartner, Alessandroni … Coles',2023,'Royal Society Open Science',1,0,-1,'big team science guide practical collaborations',D+'10.1098/rsos.230235',O+'j7mt4','',1],
+['The Psychological Science Accelerator: Advancing psychology through a distributed collaborative network','Moshontz, Campbell, Ebersole, & 79 others',2018,'AMPPS',1,0,-1,'accelerator network distributed collaborative',D+'10.1177/2515245918797607','','https://psysciacc.org',0],
+['Experimentology: An open science approach to experimental psychology methods','Frank, Braginsky, Cachia, Coles, et al.',2025,'MIT Press',1,0,-1,'open science methods textbook replication','','','http://experimentology.io',0],
+['2027 UF Guide to AI in Science','Coles, Alaukik, et al.',2026,'Online book',1,0,-1,'AI science guide','','','https://social-science-collaboratory.github.io/AI_in_science_2027/',1],
+['Virtual Experience Research Accelerator (VERA)','','','Collaborative infrastructure for VR/XR research',1,0,-1,'virtual reality VERA platform infrastructure accelerator','','','https://vera-xr.io',0],
+['Creating a big team science conference','','','Big Team Science Conference (BTS-CON), held virtually each October',1,0,-1,'big team science conference community accelerator','','','https://bigteamscienceconference.github.io/2026btscon/',0],
+['Increasing the transparency of systematic reviews: Presenting a generalized registration form','van den Akker, Peters … Coles et al.',2023,'Systematic Reviews',1,0,-1,'open science transparency registration',D+'10.1186/s13643-023-02281-7',D+'10.31222/osf.io/3nbea','',0],
+['Analysis of open data and computational reproducibility in registered reports in psychology','Obels, Lakens, Coles, Gottfried, & Green',2020,'AMPPS',1,0,-1,'open data reproducibility registered reports',D+'10.1177/2515245920918872',O+'fk8vh','',0],
+['The costs and benefits of replication studies','Coles, Tiokhin, Lakens, Scheel, & Isager',2018,'Behavioral and Brain Sciences',1,0,-1,'replication open science',D+'10.1017/s0140525x18000596',O+'c8akj','',0],
+['The rise, impact, and imbalances of big-team psychology','Coles, Takayanagi, Grant, & Basnight-Brown',2026,'Psychological Science',2,0,-1,'big team science bibliometric papers authorship',D+'10.1177/09567976261433459',O+'b3mq6_v2','',1],
+['\'Big team\' science challenges us to reconsider authorship','Coles, DeBruine, Azevedo, Baumgartner, & Frank',2023,'Nature Human Behaviour',2,0,-1,'big team science authorship credit disagreement',D+'10.1038/s41562-023-01572-2',O+'cnw32','',1],
+['Team scientists should normalize disagreement','Coles, Tenney, Chin, Friedrich, O\'Dea, & Holcombe',2024,'Science',2,0,-1,'team science disagreement consensus',D+'10.1126/science.ado7070',O+'47zbr','',1],
+['The benefits, barriers, and risks of big-team science','Forscher, Wagenmakers, Coles, Silan, & IJzerman',2022,'Perspectives on Psychological Science',2,0,1,'big team science risks barriers',D+'10.1177/17456916221082970',O+'2mdxh','',0],
+['Going faster vs. further: The speed and impact of researchers\' responses to societal crises','Coles, Takayanagi, Fiore, & Wu',2026,'Under review',2,1,-1,'bibliometric crises covid speed impact','','','',0],
+['Brain drains in science: A bibliometric-based comparison of modern and historic trends','Jin & Coles',2027,'In preparation',2,1,-1,'bibliometric brain drain scientists','','','',0],
+['Big teams and red queens: The evolution of large-scale collaboration across multiple human institutions','Coles, Alaukik, & Dang',2027,'In preparation',2,1,-1,'big team collaboration evolution institutions','','','',0],
+['Smiling your way to happiness or misery? Experimental tests of competing perspectives','Coles, Dang, & Takayanagi',2026,'JESP',3,0,-1,'smiling facial feedback happiness emotion',D+'10.1016/j.jesp.2026.104895','','',0],
+['A meta-analysis of the impact and heterogeneity of explicit demand characteristics','Coles, Wyatt, & Frank',2025,'Collabra: Psychology',3,0,-1,'demand characteristics meta-analysis methods',D+'10.1525/collabra.143005',O+'uw85a_v2','',0],
+['A meta-analysis of the effectiveness of gratitude interventions on well-being across cultures','Choi, Cha, McCullough, Coles, & Oishi',2025,'PNAS',3,0,-1,'gratitude wellbeing meta-analysis cultures',D+'10.1073/pnas.2425193122','','',1],
+['The efficacy of seven gratitude interventions for promoting subjective well-being','Dang, Coles, Oishi, & McCullough',2025,'Journal of Positive Psychology',3,0,-1,'gratitude wellbeing interventions',D+'10.1080/17439760.2025.2502483','','',0],
+['Fact or artifact? Demand characteristics and participants\' beliefs can moderate, but do not fully account for, the effects of facial feedback on emotional experience','Coles, Gaertner, Frohlich, Larsen, & Basnight-Brown',2022,'JPSP',3,0,-1,'demand characteristics facial feedback emotion',D+'10.1037/pspa0000316',O+'br4y9','',1],
+['Claims about the effects of botulinum toxin on depression should raise some eyebrows','Coles & Larsen',2021,'Journal of Psychiatric Research',3,0,-1,'botox botulinum depression facial feedback',D+'10.1016/j.jpsychires.2021.05.021',O+'g4sh6','',0],
+['Does blocking facial feedback via botulinum toxin injections decrease depression? A critical review and meta-analysis','Coles, Larsen, Kuribayashi, & Kuelz',2019,'Emotion Review',3,0,-1,'botox botulinum depression facial feedback meta-analysis',D+'10.1177/1754073919868762','','',0],
+['A meta-analysis of the facial feedback literature: Effects of facial feedback on emotional experience are small and variable','Coles, Larsen, & Lench',2019,'Psychological Bulletin',3,0,-1,'facial feedback emotion meta-analysis',D+'10.1037/bul0000194',O+'svjru','',1],
+['Does a full bladder make people more financially patient? A registered replication','Coles, Dang, & Behnke',2026,'Under review',3,1,1,'replication registered report','','','',0],
+['Varieties of mixed emotional experience','Larsen, Coles, & Jordan',2017,'Current Opinion in Behavioral Sciences',3,0,-1,'mixed emotion experience',D+'10.1016/j.cobeha.2017.05.021','','',0],
+['What experiences in medical school trigger professional identity development?','Kay, Berry, & Coles',2018,'Teaching and Learning in Medicine',3,0,-1,'medical identity',D+'10.1080/10401334.2018.1444487','','',0],
+['Developing the "Control Identity" typology to create more effective testicular health promotional messaging','Rovito, Gordon, Bass, DuCette, Tierney, & Coles',2015,'American Journal of Men\'s Health',3,0,-1,'health messaging identity',D+'10.1177/1557988315621143','','',0],
+['Lay beliefs and projections of trait happiness','Coles, Sims, & Chin',2015,'Journal of Happiness and Well-Being',3,0,-1,'happiness wellbeing beliefs','','','',0]
+].map((p,i)=>({i,title:p[0],au:p[1],yr:p[2],ven:p[3],th:p[4],wp:!!p[5],also:p[6],kw:p[7],url:p[8],pre:p[9],web:p[10],fav:!!p[11]}));
+
+// Links: each paper to its 3 nearest neighbours by TF-IDF cosine over title + keywords
+const stop=new Set('a an the of in on by and or to for with from as at is are be do does can our us how what when should across using during through more vs make people your way which apply'.split(' '));
+const toks=P.map(p=>(p.title+' '+p.kw).toLowerCase().replace(/[^a-z0-9 -]/g,' ').split(/[\s-]+/).filter(w=>w.length>2&&!stop.has(w)));
+const df={};toks.forEach(t=>new Set(t).forEach(w=>df[w]=(df[w]||0)+1));
+const vec=toks.map(t=>{const v={};t.forEach(w=>v[w]=(v[w]||0)+1);let n=0;for(const w in v){v[w]*=Math.log(P.length/df[w]);n+=v[w]**2}n=Math.sqrt(n)||1;for(const w in v)v[w]/=n;return v});
+const cos=(a,b)=>{let s=0;for(const w in a)if(b[w])s+=a[w]*b[w];return s};
+const E=new Map();
+P.forEach((p,i)=>P.map((q,j)=>[j,i===j?-1:cos(vec[i],vec[j])]).sort((a,b)=>b[1]-a[1]).slice(0,3).forEach(([j,s])=>{if(s>.08)E.set(Math.min(i,j)+'-'+Math.max(i,j),[Math.min(i,j),Math.max(i,j)])}));
+const links=[...E.values()];
+const nb=P.map(()=>new Set());links.forEach(([a,b])=>{nb[a].add(b);nb[b].add(a)});
+
+const svg=document.getElementById('svg'),card=document.getElementById('card'),stage=document.getElementById('stage');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let focus=-1,pinned=-1,W=1000,H=700,C=[],R=[],M=[0,0];
+
+function layout(){
+  const narrow=W<640;
+  const cnt=T.map((_,k)=>P.filter(p=>p.th===k).length),mx=Math.max(...cnt);
+  const base=narrow?Math.min(W*.42,135):Math.min(W/6.3,125);
+  R=cnt.map(()=>base);
+  if(narrow){let y=0;C=[];[0,2,1,3].forEach(k=>{y+=(k===3?24:56)+R[k];C[k]=[W/2,y];y+=R[k]+10});H=y+40}
+  else{const dh=2.1*base,dv=1.08*base,cx=W/2,cy=44+base+dv;C=[[cx-dh,cy],[cx+dh,cy],[cx,cy-dv],[cx,cy+dv]];H=cy+dv+base+50}
+  M=[W/2,narrow?H/2:C[0][1]];
+  P.forEach(p=>{const k=p.th,ix=P.filter(q=>q.th===k).indexOf(p),n=cnt[k],r=(R[k]-20)*Math.sqrt((ix+.5)/n),a=ix*2.39996;p.x=C[k][0]+r*Math.cos(a);p.y=C[k][1]+r*Math.sin(a)});
+  for(let it=0;it<180;it++){
+    links.forEach(([a,b])=>{const A=P[a],B=P[b];if(A.th!==B.th)return;const dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,f=(d-R[A.th]*.6)*.0015;A.x+=dx/d*f;A.y+=dy/d*f;B.x-=dx/d*f;B.y-=dy/d*f});
+    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const A=P[i],B=P[j];if(A.th!==B.th)continue;const dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,m=.97*(R[A.th]-18)*Math.sqrt(3.4/cnt[A.th]);if(d<m){const f=(m-d)/2;A.x-=dx/d*f;A.y-=dy/d*f;B.x+=dx/d*f;B.y+=dy/d*f}}
+    P.forEach(p=>{const c=C[p.th],dx=p.x-c[0],dy=p.y-c[1],d=Math.hypot(dx,dy),lim=R[p.th]-17;if(d>lim){p.x=c[0]+dx/d*lim;p.y=c[1]+dy/d*lim}});
+  }
+}
+// Curved path: within a bubble, a gentle bow; between bubbles, an arc pulled toward the map's centre
+function curve(x1,y1,x2,y2,same,seed){
+  const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy)||1;
+  let cx,cy;
+  if(same){const s=(seed%2?1:-1)*d*.28;cx=mx-dy/d*s;cy=my+dx/d*s}
+  else{cx=mx+(M[0]-mx)*.55;cy=my+(M[1]-my)*.55}
+  return `M${x1.toFixed(1)} ${y1.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+}
+const col=k=>`var(--t${k})`;
+function draw(){
+  W=Math.max(320,stage.clientWidth);layout();
+  const narrow=W<640,r=narrow?9:10;
+  let s='';
+  s+=T.map((t,k)=>`<g class="bub" data-k="${k}"><circle cx="${C[k][0]}" cy="${C[k][1]}" r="${R[k]}" fill="${col(k)}" fill-opacity=".09"/></g>`).join('');
+  s+=links.map(([a,b])=>{const A=P[a],B=P[b];return `<path class="ln" data-a="${a}" data-b="${b}" stroke="${col(A.th)}" d="${curve(A.x,A.y,B.x,B.y,A.th===B.th,a+b)}"/>`}).join('');
+  s+=T.map((t,k)=>{const above=k!==3,y=above?C[k][1]-R[k]-16:C[k][1]+R[k]+30;return `<text class="lbl" x="${C[k][0]}" y="${y}" fill="${col(k)}">${esc(t)}</text>`}).join('');
+  s+=P.map(p=>{const rr=p.fav?r+3:r,star=p.fav?`<path class="star" transform="translate(${p.x} ${p.y}) scale(${rr/9})" d="M0-5.2l1.5 3.1 3.4.5-2.5 2.4.6 3.4L0 2.6l-3 1.6.6-3.4-2.5-2.4 3.4-.5z"${p.wp?` style="fill:${col(p.th)}"`:''}/>`:'';
+    return `<g class="dot" tabindex="0" role="button" aria-label="${esc(p.title)}${p.fav?' (favorite)':''}" data-i="${p.i}">${p.fav?`<circle class="halo" cx="${p.x}" cy="${p.y}" r="${rr+5}" stroke="${col(p.th)}"/>`:''}<circle cx="${p.x}" cy="${p.y}" r="${rr}" fill="${p.wp?'var(--bg)':col(p.th)}" stroke="${p.wp?col(p.th):'var(--bg)'}" stroke-width="${p.wp?2.4:1.5}"/>${star}</g>`}).join('');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;apply();
+}
+const visible=p=>(focus<0||p.th===focus||p.also===focus);
+function apply(hov=-1){
+  svg.querySelectorAll('.bub').forEach(b=>b.classList.toggle('dim',focus>=0&&+b.dataset.k!==focus));
+  svg.querySelectorAll('.dot').forEach(d=>{const i=+d.dataset.i;d.classList.toggle('off',!visible(P[i])||(hov>=0&&i!==hov&&!nb[hov].has(i)))});
+  svg.querySelectorAll('.ln').forEach(l=>{const a=+l.dataset.a,b=+l.dataset.b,vb=b<0||visible(P[b]);
+    const hot=hov>=0&&(a===hov||b===hov);l.classList.toggle('hot',hot);
+    l.classList.toggle('off',(hov>=0&&!hot)||!visible(P[a])||!vb)});
+}
+function show(i,pin){
+  const p=P[i],btn=(h,t)=>h?`<a href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`:'';
+  const lk=btn(p.url,'Paper')+btn(p.pre,'Preprint')+btn(p.web,'Website');
+  card.innerHTML=`<button class="x" aria-label="Close">×</button><b>${esc(p.title)}</b><span class="m">${p.au?`${esc(p.au)} (${p.yr}). <i>${esc(p.ven)}</i>`:esc(p.ven)}</span>${p.fav||p.wp?`<span class="t" style="color:${col(p.th)}">${p.fav?'★ Favorite':'Working paper'}</span>`:''}${lk?`<div class="lk">${lk}</div><div class="hint">Click the dot to open links</div>`:''}`;
+  card.classList.add('on');card.classList.toggle('pin',!!pin);pinned=pin?i:-1;
+  const g=svg.querySelector(`.dot[data-i="${i}"]`).getBoundingClientRect(),s=stage.getBoundingClientRect();
+  let x=g.right-s.left+10,y=g.top-s.top-10;
+  if(x+card.offsetWidth>s.width)x=Math.max(0,g.left-s.left-card.offsetWidth-10);
+  if(y+card.offsetHeight>s.height)y=Math.max(0,s.height-card.offsetHeight);
+  card.style.left=x+'px';card.style.top=y+'px';apply(i);
+}
+function hide(){pinned=-1;card.classList.remove('on','pin');apply()}
+const dotOf=e=>e.target.closest&&e.target.closest('.dot');
+svg.addEventListener('pointerover',e=>{const d=dotOf(e);if(d&&pinned<0&&e.pointerType!=='touch')show(+d.dataset.i,false)});
+svg.addEventListener('pointerout',e=>{const d=dotOf(e);if(d&&pinned<0)hide()});
+svg.addEventListener('keydown',e=>{const d=dotOf(e);if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+d.dataset.i,true);card.querySelector('a')?.focus()}});
+svg.addEventListener('click',e=>{const d=dotOf(e),b=e.target.closest('.bub');
+  if(d){const i=+d.dataset.i;pinned===i?hide():show(i,true)}
+  else if(b){hide();focus=focus===+b.dataset.k?-1:+b.dataset.k;apply()}
+  else hide()});
+card.addEventListener('click',e=>{if(e.target.classList.contains('x'))hide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pinned>=0)hide()});
+const ro=new ResizeObserver(()=>{if(Math.abs(stage.clientWidth-W)>2){hide();draw()}});ro.observe(stage);
+draw();
 }
 </script>
 </body>
