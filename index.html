@@ -120,15 +120,15 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 #program .rmc .sc{display:block;font-size:12px;color:var(--mute);margin-top:4px}
 #program .rmc .abw:not(.more) .sc{visibility:hidden}
 #program .rmc.pin{width:min(420px,92%)}
-#program .rmc .hint{font-size:13px;color:var(--mute);margin-top:8px}
 #program .rmc .x{position:absolute;top:6px;right:6px;min-height:32px;width:32px;padding:0;border:0;background:none;font-size:20px;line-height:1;display:none}
 #program .rmc.pin .x{display:block}
-#program .rmc.pin .hint{display:none}
+#program .sub-note{text-align:center;font-size:14px;color:var(--mute);margin:0 0 8px}
 #program .note{font-size:13px;color:var(--mute);padding:6px 0 28px;max-width:80ch}
 @media(prefers-reduced-motion:reduce){#program .dot,#program .rmc,#program .ln,#program .bub{transition:none}}
 </style>
 <section id="program"><div class="wrap">
   <h2>Building, supporting, and studying big team science</h2>
+  <p class="sub-note">Click a dot for the abstract and links.</p>
 <div class="stage" id="stage"><svg id="svg" role="img" aria-label="Map of papers grouped by theme"></svg>
 <div class="rmc" id="card" role="dialog" aria-live="polite"></div></div>
 <div class="bar">
@@ -224,7 +224,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COV=[
- ['AP News','2026','Cracking a smile regularly may be good not just for your mood but for your health','https://apnews.com/article/smiling-health-benefits-3db9590cadb4fd062c0977a7e0fabbb0',`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle class="f" cx="18" cy="20" r="2.2"/><circle class="f" cx="30" cy="20" r="2.2"/><path class="o" d="M15 28q9 9 18 0"/></svg>`],
+ ['The Guardian','2026','Hate compulsory cheer at Christmas? Here’s why science is on your side','https://www.theguardian.com/commentisfree/2026/dec/25/christmas-compulsory-cheer-science-forced-smile-festive-spirit',`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle class="f" cx="18" cy="20" r="2.2"/><circle class="f" cx="30" cy="20" r="2.2"/><path class="o" d="M15 28q9 9 18 0"/></svg>`],
  ['Greater Good (UC Berkeley)','2026','The top 10 insights from the “science of a meaningful life” in 2026','https://greatergood.berkeley.edu/article/item/the_top_10_insights_from_the_science_of_a_meaningful_life_in_2026',`<svg viewBox="0 0 48 48"><path d="M24 42V22"/><path class="o" d="M24 26c-9 0-13-6-13-13 8 0 13 5 13 13z"/><path d="M24 22c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M14 42h20"/></svg>`],
  ['The Washington Post','2024','7 things to add or subtract for happiness, according to science','https://www.washingtonpost.com/wellness/2024/12/18/happiness-strategies-gratitude-social-connections/',`<svg viewBox="0 0 48 48"><circle cx="15" cy="24" r="10"/><path d="M15 19v10M10 24h10"/><circle class="o" cx="34" cy="24" r="10"/><path class="o" d="M29 24h10"/></svg>`],
  ['The Guardian','2023','Do life hacks work? The truth is, we’ll never know.','https://www.theguardian.com/science/2023/jun/24/do-life-hacks-work-the-truth-is-well-never-know',`<svg viewBox="0 0 48 48"><path d="M24 6a12 12 0 0 0-7 21.7V32h14v-4.3A12 12 0 0 0 24 6z"/><path d="M18 37h12M20 42h8"/><path class="o" d="M24 14v6m0 4v.5"/></svg>`],
@@ -372,7 +372,7 @@ function apply(hov=-1){
 function show(i,pin){
   const p=P[i],btn=(h,t)=>h?`<a href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`:'';
   const lk=btn(p.url,'Paper')+btn(p.pre,'Preprint')+btn(p.web,'Website');
-  card.innerHTML=`<button class="x" aria-label="Close">×</button><b>${esc(p.title)}</b><span class="m">${p.au?`${esc(p.au)} (${p.yr}). <i>${esc(p.ven)}</i>`:esc(p.ven)}</span>${p.fav||p.wp?`<span class="t" style="color:${col(p.th)}">${p.fav?'★ Favorite':'Working paper'}</span>`:''}${pin&&p.ab?`<div class="abw"><span class="ah">Abstract</span><div class="abx"><p class="ab" tabindex="0">${esc(p.ab)}</p></div><span class="sc" aria-hidden="true">Scroll for more ↓</span></div>`:''}${lk?`<div class="lk">${lk}</div>`:''}${(lk||p.ab)?`<div class="hint">Click the dot for ${p.ab?'the abstract':''}${p.ab&&lk?' and ':''}${lk?'links':''}</div>`:''}`;
+  card.innerHTML=`<button class="x" aria-label="Close">×</button><b>${esc(p.title)}</b><span class="m">${p.au?`${esc(p.au)} (${p.yr}). <i>${esc(p.ven)}</i>`:esc(p.ven)}</span>${p.fav||p.wp?`<span class="t" style="color:${col(p.th)}">${p.fav?'★ Favorite':'Working paper'}</span>`:''}${pin&&p.ab?`<div class="abw"><span class="ah">Abstract</span><div class="abx"><p class="ab" tabindex="0">${esc(p.ab)}</p></div><span class="sc" aria-hidden="true">Scroll for more ↓</span></div>`:''}${lk?`<div class="lk">${lk}</div>`:''}`;
   card.classList.add('on');card.classList.toggle('pin',!!pin);pinned=pin?i:-1;
   const ab=card.querySelector('.ab');if(ab){const w=ab.closest('.abw'),chk=()=>w.classList.toggle('more',ab.scrollTop+ab.clientHeight<ab.scrollHeight-2);ab.addEventListener('scroll',chk);chk()}
   const g=svg.querySelector(`.dot[data-i="${i}"]`).getBoundingClientRect(),s=stage.getBoundingClientRect();
